@@ -15,6 +15,9 @@ import connectToMongoDB from "./db/connectToMongoDB.js";
 const PORT = process.env.PORT || 5000;
 const __dirname = path.resolve();
 
+// Load environment variables from root .env file
+dotenv.config({ path: path.join(__dirname, "../.env") });
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
